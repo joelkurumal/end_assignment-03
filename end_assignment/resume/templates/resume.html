@@ -1,0 +1,254 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ resume.name }} - Resume</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVIGATION BAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="/">
+            Resume Portal
+        </a>
+
+
+        <a href="/"
+           class="btn btn-light">
+
+            ← Back to Home
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= RESUME CONTAINER ================= -->
+
+<div class="container my-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body p-4 p-md-5">
+
+
+            <!-- ================= PROFILE SECTION ================= -->
+
+            <div class="row align-items-center">
+
+
+                <!-- PROFILE IMAGE -->
+
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+
+                    <img src="{% static 'images/' %}{{ resume.image }}"
+                         alt="{{ resume.name }}"
+                         class="profile-image">
+
+                </div>
+
+
+                <!-- PERSONAL DETAILS -->
+
+                <div class="col-md-8">
+
+                    <h1 class="display-5 fw-bold">
+                        {{ resume.name }}
+                    </h1>
+
+                    <p class="text-muted fs-5">
+                        Professional Resume
+                    </p>
+
+                    <p>
+                        <strong>Age:</strong>
+                        {{ resume.age }}
+                    </p>
+
+                    <p>
+                        <strong>Gender:</strong>
+                        {{ resume.gender }}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        {{ resume.email }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr class="my-4">
+
+
+
+            <!-- ================= ABOUT SECTION ================= -->
+
+            <section>
+
+                <h2 class="section-title">
+                    About Me
+                </h2>
+
+                <p class="about-text">
+                    {{ resume.about }}
+                </p>
+
+            </section>
+
+
+            <hr class="my-4">
+
+
+
+            <!-- ================= SKILLS SECTION ================= -->
+
+            <section>
+
+                <h2 class="section-title">
+                    Skills
+                </h2>
+
+
+                <div class="row">
+
+                    {% for skill in resume.skills %}
+
+                        <div class="col-md-4 col-sm-6 mb-3">
+
+                            <div class="skill-box">
+
+                                {{ skill }}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <hr class="my-4">
+
+
+
+            <!-- ================= EDUCATION SECTION ================= -->
+
+            <section>
+
+                <h2 class="section-title">
+                    Education
+                </h2>
+
+
+                {% for edu in resume.education %}
+
+                    <div class="education-box mb-4">
+
+                        <h4>
+                            {{ edu.degree }}
+                        </h4>
+
+                        <p class="mb-1">
+
+                            <strong>
+                                Institution:
+                            </strong>
+
+                            {{ edu.institution }}
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>
+                                Year:
+                            </strong>
+
+                            {{ edu.year }}
+
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+
+            <hr class="my-4">
+
+
+
+            <!-- ================= BACK BUTTON ================= -->
+
+            <div class="text-center">
+
+                <a href="/"
+                   class="btn btn-primary btn-lg">
+
+                    ← Back to People
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Bootstrap JavaScript -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
